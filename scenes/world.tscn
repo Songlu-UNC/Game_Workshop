@@ -1,0 +1,96 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/guide.gd" id="3_guide"]
+[ext_resource type="Script" path="res://scripts/slime.gd" id="4_slime"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(8, 7)
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+z_index = 2
+position = Vector2(112, 176)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 352
+
+[node name="Guide" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(360, 176)
+script = ExtResource("3_guide")
+
+[node name="Encounter" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(520, 176)
+script = ExtResource("4_slime")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ControlsPanel" type="PanelContainer" parent="HUD"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 49.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/ControlsPanel"]
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="Controls" type="Label" parent="HUD/ControlsPanel/Margin"]
+theme_override_colors/font_color = Color(0.906, 0.933, 0.827, 1)
+theme_override_font_sizes/font_size = 8
+text = "FIRST PLAYABLE
+MOVE  WASD / ARROWS
+FIND THE SLIME >"
+
+[node name="InteractionPrompt" type="Label" parent="HUD"]
+visible = false
+offset_left = 89.0
+offset_top = 146.0
+offset_right = 231.0
+offset_bottom = 163.0
+theme_override_colors/font_color = Color(1, 0.918, 0.541, 1)
+theme_override_colors/font_shadow_color = Color(0.055, 0.063, 0.067, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+text = "[SPACE] TALK"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 12.0
+offset_top = 116.0
+offset_right = 308.0
+offset_bottom = 170.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/DialoguePanel"]
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 6
+
+[node name="DialogueText" type="Label" parent="HUD/DialoguePanel/Margin"]
+theme_override_colors/font_color = Color(0.906, 0.933, 0.827, 1)
+theme_override_font_sizes/font_size = 8
+text = "MIRA
+A slime blocks the eastern road. Defeat it, but guard yourself."
+autowrap_mode = 2
+vertical_alignment = 1
